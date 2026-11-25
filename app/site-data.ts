@@ -5,6 +5,14 @@ export const navigation = [
 ] as const;
 
 export const galleryItems = [
+  { src: "/gallery/gallery-186.webp", alt: "星空を背景に膝を抱える、金髪と白い翼の黒いドレスの天使" },
+  { src: "/gallery/gallery-187.webp", alt: "血のような赤い染みのある室内で鎖鎌を持つ黒髪の制服姿の少女" },
+  { src: "/gallery/gallery-188.webp", alt: "曇り空の下、大仏の頭上に腰掛ける白髪と大きな翼の天使" },
+  { src: "/gallery/gallery-189.webp", alt: "屋外でスコープ付きの銃をこちらへ構える黒髪ボブの少女" },
+  { src: "/gallery/gallery-190.webp", alt: "雪と枯れ葉のある地面で葉を手に取り、こちらを見上げる黒髪の少女" },
+  { src: "/gallery/gallery-191.webp", alt: "屋外でピンクの首輪と鎖を着けた黒髪ボブの少女" },
+  { src: "/gallery/gallery-192.webp", alt: "教室で顔を両手で覆い、手の甲に目と六芒星が描かれた金髪の少女" },
+  { src: "/gallery/gallery-193.webp", alt: "蜘蛛の巣と赤い背景の前で身をかがめる金髪と白い翼の天使" },
   { src: "/gallery/gallery-178.webp", alt: "カフェで大きな白いカップを口元に運ぶ、青い差し色の黒髪と白い翼の天使" },
   { src: "/gallery/gallery-179.webp", alt: "教室の机に頬を伏せてこちらを見る黒髪ボブの少女" },
   { src: "/gallery/gallery-180.webp", alt: "鎖のそばに座り、背後に不気味な顔が並ぶ赤い瞳と白い翼の天使" },
