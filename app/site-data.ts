@@ -5,6 +5,12 @@ export const navigation = [
 ] as const;
 
 export const galleryItems = [
+  { src: "/gallery/gallery-194.webp", alt: "白い蛇をまとって空を仰ぐ橙色の長髪の少女と、脱皮や冬眠の文字を重ねたコラージュ" },
+  { src: "/gallery/gallery-195.webp", alt: "黒い服に顔を寄せる白髪と白い翼の天使に、彫像や楽譜、祈りの言葉を重ねたコラージュ" },
+  { src: "/gallery/gallery-196.webp", alt: "紫に光る魔法陣と文字を背景に、星の杖を握りうつむく長いツインテールの少女" },
+  { src: "/gallery/gallery-197.webp", alt: "口元を手で覆う黒髪の少女に、花や断片的な文字と赤い線を重ねたコラージュ" },
+  { src: "/gallery/gallery-198.webp", alt: "パステル色の長髪の少女が双頭のぬいぐるみを抱く、空想やまぼろしの文字を重ねたコラージュ" },
+  { src: "/gallery/gallery-199.webp", alt: "赤い金魚が泳ぐ長い青緑の髪をなびかせ、額に手をかざす少女と記憶の文字のコラージュ" },
   { src: "/gallery/gallery-186.webp", alt: "星空を背景に膝を抱える、金髪と白い翼の黒いドレスの天使" },
   { src: "/gallery/gallery-187.webp", alt: "血のような赤い染みのある室内で鎖鎌を持つ黒髪の制服姿の少女" },
   { src: "/gallery/gallery-188.webp", alt: "曇り空の下、大仏の頭上に腰掛ける白髪と大きな翼の天使" },
