@@ -1,5 +1,7 @@
 # WS studio INSIGHT — public activity
 
+> Closed on 2026-12-01. `/analytics`, its APIs, first-party collectors, follower cron, and sync function no longer operate. Historical tables and credentials are retained for reversible recovery. `sql/retire-insights.sql` records the applied database shutdown. Brief and AI30 were closed at the same time; Social Desk and SHAFU were not changed.
+
 INSIGHT at `/analytics` is the owner's dashboard for Official Site, BASE and public SNS. It is not an internal-tool usage dashboard. The existing database, owner authentication, daily snapshots, imports, deduplication and sync function are retained.
 
 ## Scope and retained data
