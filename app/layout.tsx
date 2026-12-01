@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import PublicAnalytics from "./PublicAnalytics";
 import MusicPlayerProvider from "./MusicPlayerProvider";
-import VisitTracker from "./VisitTracker";
 import "./globals.css";
 import "./engagement.css";
 import "./sync.css";
@@ -144,9 +142,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
-        <VisitTracker />
         <MusicPlayerProvider>{children}</MusicPlayerProvider>
-        <PublicAnalytics />
       </body>
     </html>
   );
