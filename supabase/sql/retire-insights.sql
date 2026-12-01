@@ -20,13 +20,20 @@ revoke all privileges on table
   public.ws_social_snapshots,
   public.ws_shop_snapshots,
   public.ws_sync_runs,
-  public.ws_insights_owners
+  public.ws_insights_owners,
+  public.ws_visits,
+  public.ws_events,
+  public.ws_activity_all
 from anon, authenticated;
 
 revoke execute on function
   public.ws_insights_dashboard(date, date, text),
   public.ws_insights_secret(text),
-  public.ws_insights_secret_save(text, text)
+  public.ws_insights_secret_save(text, text),
+  public.ws_record_visit(text, text, text),
+  public.ws_record_event(text, text, text, text),
+  public.ws_dashboard_stats(),
+  public.ws_public_stats()
 from public, anon, authenticated;
 
 commit;
