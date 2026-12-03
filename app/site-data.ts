@@ -5,6 +5,14 @@ export const navigation = [
 ] as const;
 
 export const galleryItems = [
+  { src: "/gallery/gallery-200.webp", alt: "白い翼のそばで膝を抱える黒髪の少女に、二つの白い星を配したイラスト" },
+  { src: "/gallery/gallery-201.webp", alt: "黒髪をかき上げて振り返る女性に、蝙蝠や茨、紫の文字を重ねたコラージュ" },
+  { src: "/gallery/gallery-202.webp", alt: "白い植物と星の浮かぶ暗い空間で膝を立てて座る、白いブラウスと黒い服の少女" },
+  { src: "/gallery/gallery-203.webp", alt: "手のひらの緑の蛙を見つめる白髪と角の少女に、蓮や文字を重ねたコラージュ" },
+  { src: "/gallery/gallery-204.webp", alt: "夜の街で星を掲げる淡い紫の髪と角の少女に、ネオンの文字を重ねたコラージュ" },
+  { src: "/gallery/gallery-205.webp", alt: "トランプで片目を隠し黒猫を抱える長髪の少女と、色鮮やかなサーカス風コラージュ" },
+  { src: "/gallery/gallery-206.webp", alt: "夜の屋上で赤い布と黒髪を風になびかせ、白い蝶に囲まれる少女" },
+  { src: "/gallery/gallery-207.webp", alt: "暗い背景で両腕を伸ばし、白い蝶に指を近づける紫の短髪と黒い服の少女" },
   { src: "/gallery/gallery-194.webp", alt: "白い蛇をまとって空を仰ぐ橙色の長髪の少女と、脱皮や冬眠の文字を重ねたコラージュ" },
   { src: "/gallery/gallery-195.webp", alt: "黒い服に顔を寄せる白髪と白い翼の天使に、彫像や楽譜、祈りの言葉を重ねたコラージュ" },
   { src: "/gallery/gallery-196.webp", alt: "紫に光る魔法陣と文字を背景に、星の杖を握りうつむく長いツインテールの少女" },
