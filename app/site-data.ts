@@ -5,6 +5,8 @@ export const navigation = [
 ] as const;
 
 export const galleryItems = [
+  { src: "/gallery/gallery-208.webp", alt: "虹色の星とノイズに包まれ、目を閉じてうつむく黒髪と白い翼の天使" },
+  { src: "/gallery/gallery-209.webp", alt: "青い星が舞う暗い空間に座る、黒い帽子と白い三つ編みの少女" },
   { src: "/gallery/gallery-200.webp", alt: "白い翼のそばで膝を抱える黒髪の少女に、二つの白い星を配したイラスト" },
   { src: "/gallery/gallery-201.webp", alt: "黒髪をかき上げて振り返る女性に、蝙蝠や茨、紫の文字を重ねたコラージュ" },
   { src: "/gallery/gallery-202.webp", alt: "白い植物と星の浮かぶ暗い空間で膝を立てて座る、白いブラウスと黒い服の少女" },
