@@ -5,6 +5,9 @@ export const navigation = [
 ] as const;
 
 export const galleryItems = [
+  { src: "/gallery/gallery-210.webp", alt: "青紫の光と粒状のノイズに包まれた、黒髪とレースの服の少女のポートレート" },
+  { src: "/gallery/gallery-211.webp", alt: "緑の差し色の長い髪と淡い瞳の少女に、白い花を重ねた暗い色調のイラスト" },
+  { src: "/gallery/gallery-212.webp", alt: "鮮やかな青と水色の光が流れる空間に立つ、光輪とセーラー服の少女" },
   { src: "/gallery/gallery-208.webp", alt: "虹色の星とノイズに包まれ、目を閉じてうつむく黒髪と白い翼の天使" },
   { src: "/gallery/gallery-209.webp", alt: "青い星が舞う暗い空間に座る、黒い帽子と白い三つ編みの少女" },
   { src: "/gallery/gallery-200.webp", alt: "白い翼のそばで膝を抱える黒髪の少女に、二つの白い星を配したイラスト" },
