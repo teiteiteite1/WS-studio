@@ -1,7 +1,7 @@
 import type { MusicTrack } from "./MusicGrid";
 
 export const navigation = [
-  ["TOP", "/#top"], ["GALLERY", "/#gallery"], ["IP", "/#ip"], ["SHOP", "/#shop"], ["PROFILE", "/#profile"], ["NEWS", "/#news"], ["JOURNAL", "/#journal"], ["LINK", "/#link"], ["CONTACT", "/#contact"],
+  ["TOP", "/#top"], ["GALLERY", "/#gallery"], ["IP", "/#ip"], ["SHOP", "/#shop"], ["PROFILE", "/#profile"], ["NEWS", "/#news"], ["WORKS", "/#works"], ["JOURNAL", "/#journal"], ["LINK", "/#link"], ["CONTACT", "/#contact"],
 ] as const;
 
 export const galleryItems = [
