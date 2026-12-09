@@ -93,6 +93,7 @@ export default async function Home() {
             <p className="hero-statement"><span>WS studioは生成AIとの共作で、AI画像・AIイラスト・映像・AI音楽・キャラクターを制作するクリエイティブスタジオです。</span><span>作品制作・コラボレーションのご依頼は、下記CONTACTフォームまたはXのDMより受け付けています。</span></p>
           </div>
           <div className="hero-intro-row"><p className="hero-intro">AI Illustration&nbsp;&nbsp; Film&nbsp;&nbsp; AI Music&nbsp;&nbsp; Character</p><QuickSocialLinks /></div>
+          <div className="hero-actions"><Link href="/gallery">作品を見る <span aria-hidden="true">→</span></Link><a href="#contact">制作のご相談 <span aria-hidden="true">↓</span></a></div>
         </div>
         <div className="hero-visual"><Image src="/works/angel-green.jpg" alt="青い光と翼をモチーフにしたWS studioのAIイラスト・AIアート作品" fill unoptimized priority sizes="(max-width: 760px) 100vw, 94vw" /><div className="hero-wash" /></div>
       </section>
@@ -126,10 +127,10 @@ export default async function Home() {
       <section className="content-section news-section" id="news"><SectionTitle title="News" /><div className="news-list"><article><time dateTime="2026-10-01">2026.10.1</time><p>「社不ちゃん」新シリーズ開始</p></article><article><time dateTime="2026-09-12">2026.9.12–13</time><p>Send AI Art Exhibitionにて展示 @仙台</p></article><article><time dateTime="2026-08-06">2026.8.6</time><p>AI音楽コンピレーションアルバム「<a href="https://wsstudiotei.base.shop/items/152969255" target="_blank" rel="noreferrer">Now Generating</a>」発売</p></article><article><time dateTime="2026-07-25">2026.7.25</time><p><a href="https://tosu-designer.com/ai-fusion/" target="_blank" rel="noreferrer">AI FUSION FES</a>にて展示 @渋谷</p></article><article><time dateTime="2026-07-15">2026.7.15</time><p>OFFICIAL SITE 開設</p></article><article><time dateTime="2025-06-04">2025.6.4</time><p>WS studio設立</p></article></div></section>
       <section className="content-section news-section" id="works">
         <SectionTitle title="Works" />
-        <div className="news-list">
-          <article><time dateTime="2026-12-04">2026.12.04</time><p>情景堂様「<a href="https://amzn.asia/d/0dxu66rc" target="_blank" rel="noreferrer">AWAKE HEROS EX1&amp;2</a>」 キャラクターイラスト採用</p></article>
-          <article><time dateTime="2026-11-20">2026.11.20</time><p>Ruru様「<a href="https://open.spotify.com/intl-ja/album/2cVPqJ2FUlysBWgJrfyBGv?si=WdICw3hlQc6x7rccS555UA" target="_blank" rel="noreferrer">Love</a>」 ジャケットイラスト採用</p></article>
-          <article><time dateTime="2026-09-29">2026.9.29</time><p>廃材様「<a href="https://store.steampowered.com/app/4292170/%E7%AC%AC%E4%B9%9D%E6%83%91%E6%98%9F/" target="_blank" rel="noreferrer">第九惑星</a>」 BGM採用</p></article>
+        <div className="works-grid">
+          <article className="work-card"><div className="work-meta"><time dateTime="2026-12-04">2026.12.04</time><span>キャラクターイラスト採用</span></div><h3><a href="https://amzn.asia/d/0dxu66rc" target="_blank" rel="noreferrer">AWAKE HEROS EX1&amp;2</a></h3><p>情景堂様</p></article>
+          <article className="work-card"><div className="work-meta"><time dateTime="2026-11-20">2026.11.20</time><span>ジャケットイラスト採用</span></div><h3><a href="https://open.spotify.com/intl-ja/album/2cVPqJ2FUlysBWgJrfyBGv?si=WdICw3hlQc6x7rccS555UA" target="_blank" rel="noreferrer">Love</a></h3><p>Ruru様</p></article>
+          <article className="work-card"><div className="work-meta"><time dateTime="2026-09-29">2026.9.29</time><span>BGM採用</span></div><h3><a href="https://store.steampowered.com/app/4292170/%E7%AC%AC%E4%B9%9D%E6%83%91%E6%98%9F/" target="_blank" rel="noreferrer">第九惑星</a></h3><p>廃材様</p></article>
         </div>
       </section>
       <section className="content-section journal-section" id="journal"><div className="section-title-row"><SectionTitle title="Journal" /><a className="section-link" href="https://note.com/teiteiteite1" target="_blank" rel="noreferrer">More ↗</a></div>{noteArticles.length > 0 ? <div className="journal-list">{noteArticles.map((article) => <article className="journal-card" key={article.url}><h3><a href={article.url} target="_blank" rel="noreferrer">{article.title}<span aria-hidden="true">↗</span></a></h3>{article.description && <p>{article.description}</p>}</article>)}</div> : <div className="journal-panel"><p>Coming soon.</p></div>}</section>

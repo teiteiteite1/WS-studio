@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { navigation } from "./site-data";
 
@@ -33,6 +35,10 @@ export function SiteHeader() {
             <Link href={href} key={href}>{label}</Link>
           ))}
         </div>
+        <details className="mobile-menu">
+          <summary>メニュー</summary>
+          <div className="mobile-menu-links" onClick={(event) => { if ((event.target as HTMLElement).closest("a")) event.currentTarget.closest("details")?.removeAttribute("open"); }}>{navigation.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}</div>
+        </details>
       </nav>
     </header>
   );
