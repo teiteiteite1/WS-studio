@@ -5,6 +5,10 @@ export const navigation = [
 ] as const;
 
 export const galleryItems = [
+  { src: "/gallery/gallery-213.webp", alt: "白い衣装と紫のリボンを身につけ、白い影に囲まれた天使" },
+  { src: "/gallery/gallery-214.webp", alt: "青い光の中、白ウサギとトランプに囲まれた少女" },
+  { src: "/gallery/gallery-215.webp", alt: "花と蝶が舞う中、斜めに浮かぶ紫髪の少女" },
+  { src: "/gallery/gallery-216.webp", alt: "画面手前に黒い拳銃があり、目を見開いて見上げる黒髪の少女" },
   { src: "/gallery/gallery-210.webp", alt: "青紫の光と粒状のノイズに包まれた、黒髪とレースの服の少女のポートレート" },
   { src: "/gallery/gallery-211.webp", alt: "緑の差し色の長い髪と淡い瞳の少女に、白い花を重ねた暗い色調のイラスト" },
   { src: "/gallery/gallery-212.webp", alt: "鮮やかな青と水色の光が流れる空間に立つ、光輪とセーラー服の少女" },
