@@ -47,7 +47,7 @@ async function getLatestNoteArticles(): Promise<NoteArticle[]> {
     if (!response.ok) return [];
     const xml = await response.text();
     const items = xml.match(/<item>[\s\S]*?<\/item>/gi) ?? [];
-    return items.slice(0, 3).flatMap((item) => {
+    return items.flatMap((item) => {
       const title = decodeXml(rssTag(item, "title")); const url = decodeXml(rssTag(item, "link"));
       const description = decodeXml(rssTag(item, "description").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).replace(/続きをみる\s*$/u, "").trim();
       return title && url ? [{ title, description, url }] : [];
@@ -83,7 +83,7 @@ async function getLatestShafuShorts(): Promise<ShafuShort[]> {
 export default async function Home() {
   const [latestArticles, baseProducts, shafuShorts] = await Promise.all([getLatestNoteArticles(), getBaseProducts(), getLatestShafuShorts()]);
   const audioTerms = /音楽|楽曲|music/i;
-  const noteArticles = latestArticles.filter(({ title, description }) => !audioTerms.test(title + " " + (description ?? "")));
+  const noteArticles = latestArticles.filter(({ title }) => !audioTerms.test(title)).slice(0, 3);
   const shopProducts = baseProducts.filter(({ title }) => !audioTerms.test(title));
   return (
     <main>
@@ -93,7 +93,7 @@ export default async function Home() {
           <p className="eyebrow">AI IMAGE / AI ART / GENERATIVE AI / JAPAN</p>
           <div className="hero-title-row">
             <h1 id="hero-title"><Logo hero /></h1>
-            <div className="hero-statement"><p>生成AIと共に、イラスト・映像・<wbr />キャラクターを制作しています。</p><p>制作・コラボのご相談は、<wbr /><a href="#contact">お問い合わせフォーム</a>かXのDMへ。</p></div>
+            <div className="hero-statement"><p>生成AIと共に制作しています。<br /><span style={{ display: "inline-block", whiteSpace: "nowrap" }}>イラスト・映像・キャラクター</span></p><p>制作・コラボのご相談は、<wbr /><a href="#contact">お問い合わせフォーム</a>かXのDMへ。</p></div>
           </div>
           <div className="hero-intro-row"><p className="hero-intro">AI Illustration&nbsp;&nbsp; Film&nbsp;&nbsp; Character</p><QuickSocialLinks /></div>
           <div className="hero-actions"><Link href="/gallery">作品を見る <span aria-hidden="true">→</span></Link><a href="#contact">制作のご相談 <span aria-hidden="true">↓</span></a></div>
@@ -136,7 +136,7 @@ export default async function Home() {
           <article className="work-card"><div className="work-meta"><time dateTime="2026-09-29">2026.9.29</time><span>BGM採用</span></div><h3><a href="https://store.steampowered.com/app/4292170/%E7%AC%AC%E4%B9%9D%E6%83%91%E6%98%9F/" target="_blank" rel="noreferrer">第九惑星</a></h3><p>廃材様</p></article>
         </div>
       </section>
-      <section className="content-section journal-section" id="journal"><div className="section-title-row"><SectionTitle title="Journal" /><a className="section-link" href="https://note.com/teiteiteite1" target="_blank" rel="noreferrer">More ↗</a></div>{noteArticles.length > 0 ? <div className="journal-list">{noteArticles.map((article) => <article className="journal-card" key={article.url}><h3><a href={article.url} target="_blank" rel="noreferrer">{article.title}<span aria-hidden="true">↗</span></a></h3>{article.description && <p>{article.description}</p>}</article>)}</div> : <div className="journal-panel"><p>Coming soon.</p></div>}</section>
+      <section className="content-section journal-section" id="journal"><div className="section-title-row"><SectionTitle title="Journal" /><a className="section-link" href="https://note.com/teiteiteite1" target="_blank" rel="noreferrer">More ↗</a></div>{noteArticles.length > 0 ? <div className="journal-list">{noteArticles.map((article) => <article className="journal-card" key={article.url}><h3><a href={article.url} target="_blank" rel="noreferrer">{article.title}<span aria-hidden="true">↗</span></a></h3>{article.description && !audioTerms.test(article.description) && <p>{article.description}</p>}</article>)}</div> : <div className="journal-panel"><p>Coming soon.</p></div>}</section>
       <section className="content-section link-section" id="link">
         <span id="sns" aria-hidden="true" />
         <SectionTitle title="Link" />
