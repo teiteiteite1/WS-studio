@@ -837,3 +837,55 @@ footer > a:last-child { justify-self: end; }
 .hero-statement p { margin: 0; text-wrap: balance; line-break: strict; }
 .hero-statement p + p { margin-top: .65em; }
 .hero-statement a { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Compact homepage rhythm: keep artwork and navigation sizes unchanged. */
+.content-section { padding-block: clamp(48px, 6vw, 82px); }
+.content-section .section-title h2 { font-size: clamp(38px, 5.9vw, 82px); }
+.gallery-section .gallery-grid, .ip-feature {
+  margin-top: clamp(26px, 3.8vw, 54px);
+}
+.shop-grid, .profile-grid, .news-list, .journal-list, .contact-form,
+.works-grid, .social-links, .shop-panel, .journal-panel {
+  margin-top: clamp(24px, 3.4vw, 48px);
+}
+.ip-kicker { margin-bottom: 16px; }
+.ip-copy h3 { font-size: clamp(34px, 4.4vw, 64px); }
+.ip-description { margin-top: 20px; font-size: clamp(14px, 1.3vw, 16px); }
+.ip-section .ip-links { margin-top: 22px; }
+.ip-shorts-grid, .ip-shorts-fallback { margin-top: 38px; }
+.profile-grid { row-gap: clamp(32px, 4vw, 56px); }
+.profile-card h3 { margin-top: 18px; font-size: clamp(20px, 2.1vw, 30px); }
+.profile-card p { margin-top: 9px; }
+.news-list > article { padding-block: 16px; }
+.news-list p { font-size: 15px; }
+.journal-list { gap: 10px; }
+.journal-card { padding: clamp(14px, 2vw, 22px); }
+.journal-card h3 { font-size: clamp(16px, 1.8vw, 19px); }
+.journal-card p { font-size: 14px; margin-top: 6px; }
+.work-card { padding: clamp(16px, 1.9vw, 25px); }
+.work-card h3 { font-size: clamp(18px, 1.8vw, 25px); margin-top: 16px; }
+.social-links a { padding-block: 18px; }
+.social-links span:first-child { font-size: clamp(19px, 2vw, 27px); }
+.contact-form label { margin-bottom: 26px; }
+.contact-form input, .contact-form textarea { font-size: 16px; }
+.privacy-section { padding-block: 42px 54px; }
+
+@media (min-width: 641px) {
+  .hero-statement { font-size: 13px; }
+  .hero-intro { font-size: clamp(13px, 1.1vw, 15px); }
+  .ip-short-card h4 { font-size: clamp(13px, 1.2vw, 15px); }
+  .shop-meta h3 { font-size: clamp(13px, 1.1vw, 16px); }
+}
+@media (max-width: 640px) {
+  .content-section { padding-block: 48px; }
+  .content-section .section-title h2 { font-size: clamp(33px, 9vw, 52px); }
+  .ip-copy h3 { font-size: 36px; }
+  .ip-shorts-grid, .ip-shorts-fallback { margin-top: 28px; }
+  .profile-card h3 { font-size: 25px; }
+  .profile-grid { row-gap: 42px; }
+  .news-list > article { padding-block: 13px; }
+  .news-list p { font-size: 14px; }
+  .work-card h3 { margin-top: 12px; }
+  .social-links a { padding-block: 16px; }
+  .privacy-section { padding-block: 34px 42px; }
+}
