@@ -833,3 +833,7 @@ footer > a:last-child { justify-self: end; }
   .mobile-menu-links a { min-height:44px; display:flex; align-items:center; padding:0 10px; font-size:12px; font-weight:700; }
 }
 @media(max-width:640px) { .works-grid { grid-template-columns:1fr; gap:10px; } .work-card h3 { margin-top:12px; } }
+
+.hero-statement p { margin: 0; text-wrap: balance; line-break: strict; }
+.hero-statement p + p { margin-top: .65em; }
+.hero-statement a { text-decoration: underline; text-underline-offset: .2em; }
