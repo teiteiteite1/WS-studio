@@ -81,7 +81,10 @@ async function getLatestShafuShorts(): Promise<ShafuShort[]> {
 }
 
 export default async function Home() {
-  const [noteArticles, shopProducts, shafuShorts] = await Promise.all([getLatestNoteArticles(), getBaseProducts(), getLatestShafuShorts()]);
+  const [latestArticles, baseProducts, shafuShorts] = await Promise.all([getLatestNoteArticles(), getBaseProducts(), getLatestShafuShorts()]);
+  const audioTerms = /音楽|楽曲|music/i;
+  const noteArticles = latestArticles.filter(({ title, description }) => !audioTerms.test(title + " " + (description ?? "")));
+  const shopProducts = baseProducts.filter(({ title }) => !audioTerms.test(title));
   return (
     <main>
       <SiteHeader />
