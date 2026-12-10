@@ -38,6 +38,11 @@ def main():
         request(prefix + "/timeouts", {"pageLoad": 35000, "script": 10000})
         def js(code):
             return request(prefix + "/execute/sync", {"script": code, "args": []})
+        request(prefix + "/goog/cdp/execute", {"cmd":"Page.addScriptToEvaluateOnNewDocument","params":{"source":"""
+window.__wsLab = {lcp: null, cls: 0};
+try { new PerformanceObserver(list => { for (const e of list.getEntries()) window.__wsLab.lcp = Math.round(e.startTime); }).observe({type:"largest-contentful-paint",buffered:true}); } catch {}
+try { let start=0,last=0,sum=0; new PerformanceObserver(list => { for (const e of list.getEntries()) { if(e.hadRecentInput) continue; if(!start || e.startTime-last>1000 || e.startTime-start>5000) {start=e.startTime;sum=0;} sum+=e.value;last=e.startTime;window.__wsLab.cls=Math.max(window.__wsLab.cls,sum); } }).observe({type:"layout-shift",buffered:true}); } catch {}
+"""}})
         for width,height in [(1440,900),(390,844)]:
             request(prefix + "/goog/cdp/execute", {"cmd":"Emulation.setDeviceMetricsOverride","params":{"width":width,"height":height,"deviceScaleFactor":1,"mobile":width<600}})
             for path,lang in [("/","ja"),("/en","en"),("/zh","zh-Hans")]:
@@ -45,10 +50,10 @@ def main():
                 for _ in range(20):
                     if js("return !!document.querySelector('main') && !!document.querySelector('.official-language-switch');"): break
                     time.sleep(.25)
-                time.sleep(.5)
+                time.sleep(2 if path == "/" else .5)
                 result = js("""const main = document.querySelector('main');
 const switcher = document.querySelector('.official-language-switch');
-return {lang:main?.lang, links:[...switcher?.querySelectorAll('a') || []].length, width:innerWidth, documentWidth:document.documentElement.scrollWidth, title:document.title, navigationMs:Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0)};""")
+return {lang:main?.lang, links:[...switcher?.querySelectorAll('a') || []].length, width:innerWidth, documentWidth:document.documentElement.scrollWidth, title:document.title, labLCPms:window.__wsLab?.lcp ?? null, labCLS:window.__wsLab?.cls ?? null, navigationMs:Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd || 0)};""")
                 print(width, path, result)
                 if result["lang"] != lang or result["links"] != 3 or result["documentWidth"] > result["width"] + 4:
                     raise RuntimeError("Language or horizontal overflow check failed: " + path)

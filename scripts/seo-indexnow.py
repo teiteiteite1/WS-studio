@@ -62,7 +62,7 @@ def main():
         if sha and repo and token:
             _, body = read("https://api.github.com/repos/" + repo + "/commits/" + sha, {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"})
             changed = json.loads(body).get("files", [])
-            if any(f["filename"] == ".github/workflows/seo-indexnow.yml" for f in changed):
+            if any(f["filename"] in (".github/workflows/seo-indexnow.yml", "scripts/seo-indexnow.py") for f in changed):
                 selected.update(urls)
             else:
                 for f in changed:
