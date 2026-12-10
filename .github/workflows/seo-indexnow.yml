@@ -32,3 +32,11 @@ jobs:
           DEPLOY_SHA: ${{ github.event.sha || github.sha }}
           INDEXNOW_FULL: ${{ github.event_name == 'workflow_dispatch' }}
         run: python3 "$RUNNER_TEMP/seo-indexnow.py"
+      - name: Verify desktop and mobile rendering
+        if: always() && steps.main.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.event.sha || github.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/scripts/seo-browser-check.py?ref=$DEPLOY_SHA" --jq .content | base64 --decode > "$RUNNER_TEMP/seo-browser-check.py"
+          python3 "$RUNNER_TEMP/seo-browser-check.py"
