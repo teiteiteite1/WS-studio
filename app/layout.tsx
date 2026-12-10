@@ -110,6 +110,7 @@ const structuredData = {
       knowsAbout: ["AIアート", "AI映像", "生成AI", "キャラクター制作"],
       sameAs: [
         "https://x.com/WABISABI_pomo",
+        "https://profile.google.com/@wabisabi_pomo",
         "https://www.instagram.com/teiteite1tei",
         "https://www.threads.com/@teiteite1tei",
         "https://bsky.app/profile/teiteiteite1.bsky.social",
