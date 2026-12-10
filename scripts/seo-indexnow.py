@@ -71,9 +71,9 @@ def main():
                             selected.add(SITE + "/artwork/" + slug)
     payload = json.dumps({"host": urlparse(SITE).netloc, "key": KEY, "keyLocation": SITE + "/" + KEY + ".txt", "urlList": sorted(u for u in selected if public_url(u))}).encode()
     try:
-        status, _ = read("https://api.indexnow.org/indexnow", {"Content-Type": "application/json"}, payload)
+        status, _ = read("https://www.bing.com/indexnow", {"Content-Type": "application/json; charset=utf-8"}, payload)
     except urllib.error.HTTPError as e:
-        print("IndexNow rejected:", e.code)
+        print("IndexNow rejected:", e.code, e.read().decode("utf-8", errors="replace")[:500])
         raise
     print("IndexNow status:", status, "URLs submitted:", len(json.loads(payload)["urlList"]))
     if status not in (200, 202):
