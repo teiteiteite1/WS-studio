@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "./ContactForm";
+import AnalyticsPreference from "./AnalyticsPreference";
 import GalleryGrid from "./GalleryGrid";
 import QuickSocialLinks from "./QuickSocialLinks";
 import ShopGrid, { type ShopProduct } from "./ShopGrid";
@@ -27,7 +28,7 @@ function stripHtml(value: string) { return decodeXml(value.replace(/<[^>]+>/g, "
 
 async function getBaseProducts(): Promise<ShopProduct[]> {
   try {
-    const response = await fetch(baseShopUrl, { headers: { Accept: "text/html,application/xhtml+xml", "User-Agent": "WS-studio-site/1.0" }, next: { revalidate: 600 } });
+    const response = await fetch(baseShopUrl, { headers: { Accept: "text/html,application/xhtml+xml", "User-Agent": "WS-studio-site/1.0" }, next: { revalidate: 600 }, signal: AbortSignal.timeout(10000) });
     if (!response.ok) return [];
     const html = await response.text();
     const cards = html.match(/<article\s+class=["']product-card["'][^>]*>[\s\S]*?<\/article>/gi) ?? [];
@@ -44,7 +45,7 @@ async function getBaseProducts(): Promise<ShopProduct[]> {
 
 async function getLatestNoteArticles(): Promise<NoteArticle[]> {
   try {
-    const response = await fetch("https://note.com/teiteiteite1/rss/", { next: { revalidate: 600 } });
+    const response = await fetch("https://note.com/teiteiteite1/rss/", { next: { revalidate: 600 }, signal: AbortSignal.timeout(10000) });
     if (!response.ok) return [];
     const xml = await response.text();
     const items = xml.match(/<item>[\s\S]*?<\/item>/gi) ?? [];
@@ -150,7 +151,7 @@ export default async function OfficialHome({ locale = "ja" }: { locale?: Locale 
         </div>
       </section>
       <section className="content-section contact-section" id="contact"><div className="contact-heading"><SectionTitle title={t("Contact", "Contact", "联系")} /></div><ContactForm locale={locale} /></section>
-      <section className="privacy-section" aria-labelledby="privacy-title"><div><h2 id="privacy-title">{t("Privacy Policy", "Privacy Policy", "隐私政策")}</h2><p>{t("WS studio（以下「当studio」）は、お問い合わせフォームを通じて取得した氏名、メールアドレスその他の情報を、お問い合わせへの回答および必要な連絡のためにのみ利用します。", "WS studio uses names, email addresses and other information submitted through its contact form only to respond to inquiries and communicate as necessary.", "WS studio仅将通过联系表单收集的姓名、电子邮箱及其他信息用于回复咨询和必要的沟通。")}</p><p>{t("取得した個人情報は、法令に基づく場合または本人の同意がある場合を除き、第三者へ提供しません。また、個人情報の漏えい、紛失、改ざん等を防ぐため、適切な安全管理に努めます。", "We do not disclose personal information to third parties except when required by law or with consent. We take appropriate measures to prevent leaks, loss or alteration.", "除法律要求或经本人同意外，我们不会向第三方提供个人信息，并采取适当措施防止泄露、丢失或篡改。")}</p><p>{t("当サイトからリンクする外部サイトにおける個人情報の取扱いについて、当studioは責任を負いません。本ポリシーは、必要に応じて予告なく変更する場合があります。", "WS studio is not responsible for how external sites handle personal information. This policy may be revised without notice as necessary.", "WS studio不对外部链接网站处理个人信息的方式负责。本政策可能根据需要更新，恕不另行通知。")}</p><p>{t("個人情報に関するお問い合わせは、上記CONTACTフォームよりご連絡ください。", "For privacy inquiries, please use the contact form above.", "如有个人信息相关问题，请通过上方联系表单咨询。")}</p></div></section>
+      <section className="privacy-section" aria-labelledby="privacy-title"><div><h2 id="privacy-title">{t("Privacy Policy", "Privacy Policy", "隐私政策")}</h2><p>{t("WS studio（以下「当studio」）は、お問い合わせフォームを通じて取得した氏名、メールアドレスその他の情報を、お問い合わせへの回答および必要な連絡のためにのみ利用します。", "WS studio uses names, email addresses and other information submitted through its contact form only to respond to inquiries and communicate as necessary.", "WS studio仅将通过联系表单收集的姓名、电子邮箱及其他信息用于回复咨询和必要的沟通。")}</p><p>{t("取得した個人情報は、法令に基づく場合または本人の同意がある場合を除き、第三者へ提供しません。また、個人情報の漏えい、紛失、改ざん等を防ぐため、適切な安全管理に努めます。", "We do not disclose personal information to third parties except when required by law or with consent. We take appropriate measures to prevent leaks, loss or alteration.", "除法律要求或经本人同意外，我们不会向第三方提供个人信息，并采取适当措施防止泄露、丢失或篡改。")}</p><p>{t("当サイトからリンクする外部サイトにおける個人情報の取扱いについて、当studioは責任を負いません。本ポリシーは、必要に応じて予告なく変更する場合があります。", "WS studio is not responsible for how external sites handle personal information. This policy may be revised without notice as necessary.", "WS studio不对外部链接网站处理个人信息的方式负责。本政策可能根据需要更新，恕不另行通知。")}</p><p>{t("個人情報に関するお問い合わせは、上記CONTACTフォームよりご連絡ください。", "For privacy inquiries, please use the contact form above.", "如有个人信息相关问题，请通过上方联系表单咨询。")}</p><p>{t("サイト改善のため、閲覧ページ、参照元、端末の種類、ランダムに生成したブラウザ識別子を用いたアクセス状況を記録します。ブラウザのローカルストレージを利用し、個人の特定を目的としません。", "To improve this site, we record page views, referral sources, device types and pseudonymous browser identifiers using local storage. This is not intended to identify individuals.", "为改善网站，我们使用本地存储记录页面浏览、访问来源、设备类型及假名化浏览器标识符，不以识别个人身份为目的。")}</p><AnalyticsPreference locale={locale} /></div></section>
       <SiteFooter locale={locale} />
     </main>
   );

@@ -24,6 +24,18 @@ async function flush() {
     try { const r = await fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}); if (r.ok || (r.status>=400 && r.status<500)) { pending.delete(id); persist(); } } catch {} finally { inflight.delete(id); }
   }));
 }
+export function setAnalyticsExcluded(excluded: boolean) {
+  if (typeof window === 'undefined') return;
+  if (excluded) {
+    localStorage.setItem('ws_analytics_exclude', '1');
+    pending.clear(); memoryId = ''; memorySession = null;
+    localStorage.removeItem('ws_visitor_id');
+    sessionStorage.removeItem(SESSION);
+    sessionStorage.removeItem(QUEUE);
+  } else {
+    localStorage.removeItem('ws_analytics_exclude');
+  }
+}
 export function trackEvent(kind:string, value?:string, target?:string) {
   if (typeof window === 'undefined' || !isPublicPath(location.pathname) || !isPublicTarget(target) || (document.referrer && !isPublicTarget(document.referrer)) || navigator.webdriver || storageGet('ws_analytics_exclude') === '1') return;
   const s = session(), id = crypto.randomUUID();

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./engagement.css";
 import "./sync.css";
+import VisitTracker from "./VisitTracker";
 
 const siteUrl = "https://ws-studio-wheat.vercel.app";
 
@@ -138,6 +139,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
+        <VisitTracker />
         {children}
       </body>
     </html>

@@ -1,0 +1,34 @@
+name: Official site SEO checks and IndexNow
+on:
+  status:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.state == 'success' && github.event.context == 'Vercel')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check deployment belongs to current main
+        id: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.event.sha || github.sha }}
+        run: |
+          HEAD_SHA="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if [ "$DEPLOY_SHA" = "$HEAD_SHA" ]; then echo "eligible=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Read versioned script
+        if: steps.main.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.event.sha || github.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/scripts/seo-indexnow.py?ref=$DEPLOY_SHA" --jq .content | base64 --decode > "$RUNNER_TEMP/seo-indexnow.py"
+      - name: Check live pages and notify IndexNow
+        if: steps.main.outputs.eligible == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.event.sha || github.sha }}
+          INDEXNOW_FULL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python3 "$RUNNER_TEMP/seo-indexnow.py"

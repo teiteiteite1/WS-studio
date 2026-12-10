@@ -1,7 +1,7 @@
 export const KINDS = ['pageview','outbound_click','internal_click','gallery_open','music_play','contact_sent'] as const;
 export function isPublicPath(path: string) {
   try { path = decodeURIComponent(path.split(/[?#]/)[0]).toLowerCase(); } catch { return false; }
-  return path.startsWith('/') && !/^\/(analytics|insights?|hub|social-desk|social|control|brief|learn|ai30|ai-30|counter|admin|api|_next|cart|checkout|mypage|account)(\/|$)/.test(path);
+  return /^\/(?:$|(?:en|zh)(?:\/gallery)?\/?$|gallery\/?$|artwork\/gallery-\d+\/?$)/.test(path);
 }
 export function siteForPath(path: string) { return isPublicPath(path) ? 'official' : 'excluded'; }
 export function isPublicTarget(value: unknown) {
@@ -24,7 +24,17 @@ export function sourceFor(referrer: string) {
   if (match('bsky.app')) return 'bluesky';
   if (match('pinterest.com') || match('pin.it')) return 'pinterest';
   if (match('note.com')) return 'note';
-  if (match('google.com') || match('google.co.jp')) return 'google';
+  if (host === 'profile.google.com') return 'google_profile';
+  if (host === 'gemini.google.com') return 'gemini';
+  if (match('google.com') || match('google.co.jp') || /^www\.google\.[a-z.]+$/.test(host)) return 'google';
+  if (match('bing.com')) return 'bing';
+  if (match('search.yahoo.co.jp') || match('search.yahoo.com')) return 'yahoo';
+  if (match('duckduckgo.com')) return 'duckduckgo';
+  if (match('chatgpt.com') || match('chat.openai.com')) return 'chatgpt';
+  if (match('perplexity.ai')) return 'perplexity';
+  if (match('facebook.com') || match('fb.com')) return 'facebook';
+  if (match('youtube.com') || match('youtu.be')) return 'youtube';
+  if (match('tiktok.com')) return 'tiktok';
   return host.slice(0,100);
 }
 const short = (v: unknown, n: number) => typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g,'').slice(0,n) || null : null;

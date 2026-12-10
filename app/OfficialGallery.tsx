@@ -2,6 +2,7 @@ import { type Locale, languageTag, pick, localizedPath, siteUrl } from "./offici
 import GalleryGrid from "./GalleryGrid";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import { galleryItems } from "./site-data";
+import { artworkPath } from "./artwork-data";
 
 const galleryJsonLd = {
   "@context": "https://schema.org",
@@ -17,7 +18,8 @@ const galleryJsonLd = {
     "@type": "ImageObject",
     contentUrl: `https://ws-studio-wheat.vercel.app${item.src}`,
     caption: item.alt,
-    creator: { "@type": "Person", name: "てい" },
+    url: siteUrl + artworkPath(item.src),
+    creator: { "@id": siteUrl + "/#tei" },
     creditText: "WS studio",
   })),
 };

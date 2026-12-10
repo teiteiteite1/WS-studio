@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { trackEvent } from "./analytics-client";
 import { type Locale, pick } from "./official-language";
 
+
 type GalleryItem = { src: string; alt: string };
 
 function shuffleItems<T>(items: readonly T[]) {
@@ -70,7 +71,7 @@ export default function GalleryGrid({ items, randomize = false, limit, locale = 
         {visibleItems.map((item, index) => (
           <figure className="gallery-card" key={item.src}>
             <a className="gallery-card-button" href={`/artwork/${item.src.split("/").pop()!.replace(/\.[^.]+$/, "")}`} onClick={(event) => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); openArtwork(index); } }} aria-label={`${t("Open artwork", "Open artwork", "查看作品")}: ${item.alt}`}>
-              <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 33vw, (max-width: 1100px) 50vw, 33vw" />
+              <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 33vw, (max-width: 1420px) 31vw, 416px" />
             </a>
           </figure>
         ))}
@@ -81,12 +82,13 @@ export default function GalleryGrid({ items, randomize = false, limit, locale = 
           <button className="gallery-lightbox-backdrop" type="button" onClick={() => setActiveIndex(null)} aria-label="Close artwork viewer" />
           <div className="gallery-lightbox-panel">
             <button className="gallery-lightbox-close" type="button" onClick={() => setActiveIndex(null)} aria-label="Close">×</button>
-            <div className="gallery-lightbox-image"><Image src={activeItem.src} alt={activeItem.alt} fill priority sizes="90vw" /></div>
+            <div className="gallery-lightbox-image"><Image src={activeItem.src} alt={activeItem.alt} fill priority sizes="(max-width: 1040px) 90vw, 1010px" /></div>
             <div className="gallery-lightbox-controls">
               <button type="button" onClick={showPrevious}>{t("← PREV", "← PREV", "← 上一张")}</button>
               <button type="button" onClick={showRandom}>{t("RANDOM", "RANDOM", "随机")}</button>
               <button type="button" onClick={showNext}>{t("NEXT →", "NEXT →", "下一张 →")}</button>
             </div>
+            <a className="gallery-artwork-permalink" href={`/artwork/${activeItem.src.split("/").pop()!.replace(/\.[^.]+$/, "")}`}>{t("作品ページ ↗", "Artwork page ↗", "作品页面 ↗")}</a>
           </div>
         </div>
       )}
