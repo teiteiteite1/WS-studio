@@ -889,3 +889,31 @@ footer > a:last-child { justify-self: end; }
   .social-links a { padding-block: 16px; }
   .privacy-section { padding-block: 34px 42px; }
 }
+
+/* Compact language switch, official website only. */
+.official-language-switch { flex: 0 0 auto; display: flex; align-items: center; gap: 2px; font-size: 10px; font-weight: 650; letter-spacing: .02em; white-space: nowrap; }
+.official-language-switch a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; min-width: 32px; padding-inline: 5px; border-radius: 999px; color: #526970; }
+.official-language-switch a[aria-current="page"] { background: #e3ecee; color: #0b1a22; }
+.nav-shell { gap: clamp(8px, 1.2vw, 18px); }
+.nav-links { gap: clamp(8px, 1.05vw, 18px); }
+@media (max-width: 1100px) {
+  .nav-shell { position: relative; }
+  .nav-shell > .nav-links { display: none; }
+  .mobile-menu { display: block; margin-left: auto; }
+  .mobile-menu summary { cursor: pointer; padding: 10px; font-size: 13px; font-weight: 700; }
+  .mobile-menu-links { position: absolute; inset: calc(100% + 8px) 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 14px 32px rgba(11,26,34,.14); max-height: 70svh; overflow: auto; }
+  .mobile-menu-links a { min-height: 44px; display: flex; align-items: center; padding: 0 10px; font-size: 12px; font-weight: 700; }
+}
+@media (max-width: 640px) {
+  .official-language-switch { gap: 0; }
+  .official-language-switch a { min-width: 30px; padding-inline: 4px; }
+}
+
+.artwork-detail { width: min(780px, calc(100% - 36px)); margin: 116px auto 80px; display: grid; gap: 28px; }
+.artwork-detail-image { position: relative; aspect-ratio: 1; background: #e3ecee; border-radius: 20px; overflow: hidden; }
+.artwork-detail-image img { object-fit: contain; }
+.artwork-detail figcaption h1 { margin: 20px 0 8px; font-size: clamp(17px, 2.3vw, 26px); line-height: 1.6; font-weight: 550; }
+.artwork-detail figcaption p { color: var(--muted); font-size: 13px; }
+.artwork-related h2 { font-size: 20px; font-weight: 500; }
+.artwork-related .gallery-grid { margin-top: 14px; }
+.artwork-related .gallery-card { display: block; }

@@ -92,8 +92,6 @@ const structuredData = {
         "https://www.threads.com/@teiteite1tei",
         "https://bsky.app/profile/teiteiteite1.bsky.social",
         "https://www.pinterest.com/teiwsstudio/",
-        "https://open.spotify.com/intl-ja/artist/5sZuyjE2PdlFgWLkJjpYPf",
-        "https://suno.com/@teiteiteitei",
         "https://note.com/teiteiteite1",
         "https://wsstudiotei.base.shop/",
       ],

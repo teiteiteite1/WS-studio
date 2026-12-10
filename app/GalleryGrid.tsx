@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { trackEvent } from "./analytics-client";
+import { type Locale, pick } from "./official-language";
 
 type GalleryItem = { src: string; alt: string };
 
@@ -15,7 +16,8 @@ function shuffleItems<T>(items: readonly T[]) {
   return shuffled;
 }
 
-export default function GalleryGrid({ items, randomize = false, limit }: { items: readonly GalleryItem[]; randomize?: boolean; limit?: number }) {
+export default function GalleryGrid({ items, randomize = false, limit, locale = "ja" }: { items: readonly GalleryItem[]; randomize?: boolean; limit?: number; locale?: Locale }) {
+  const t = (ja: string, en: string, zh: string) => pick(locale, ja, en, zh);
   const [visibleItems, setVisibleItems] = useState(() => items.slice(0, limit));
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const activeItem = useMemo(() => (activeIndex === null ? null : visibleItems[activeIndex] ?? null), [activeIndex, visibleItems]);
@@ -67,13 +69,13 @@ export default function GalleryGrid({ items, randomize = false, limit }: { items
       <div className="gallery-grid">
         {visibleItems.map((item, index) => (
           <figure className="gallery-card" key={item.src}>
-            <button className="gallery-card-button" type="button" onClick={() => openArtwork(index)} aria-label={`Open artwork: ${item.alt}`}>
+            <a className="gallery-card-button" href={`/artwork/${item.src.split("/").pop()!.replace(/\.[^.]+$/, "")}`} onClick={(event) => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); openArtwork(index); } }} aria-label={`${t("Open artwork", "Open artwork", "查看作品")}: ${item.alt}`}>
               <Image src={item.src} alt={item.alt} fill sizes="(max-width: 640px) 33vw, (max-width: 1100px) 50vw, 33vw" />
-            </button>
+            </a>
           </figure>
         ))}
       </div>
-      {visibleItems.length > 0 && <div className="gallery-discovery"><button type="button" onClick={showRandom}>RANDOM WORK ↗</button></div>}
+      {visibleItems.length > 0 && <div className="gallery-discovery"><button type="button" onClick={showRandom}>{t("RANDOM WORK ↗", "RANDOM WORK ↗", "随机作品 ↗")}</button></div>}
       {activeItem && activeIndex !== null && (
         <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
           <button className="gallery-lightbox-backdrop" type="button" onClick={() => setActiveIndex(null)} aria-label="Close artwork viewer" />
@@ -81,9 +83,9 @@ export default function GalleryGrid({ items, randomize = false, limit }: { items
             <button className="gallery-lightbox-close" type="button" onClick={() => setActiveIndex(null)} aria-label="Close">×</button>
             <div className="gallery-lightbox-image"><Image src={activeItem.src} alt={activeItem.alt} fill priority sizes="90vw" /></div>
             <div className="gallery-lightbox-controls">
-              <button type="button" onClick={showPrevious}>← PREV</button>
-              <button type="button" onClick={showRandom}>RANDOM</button>
-              <button type="button" onClick={showNext}>NEXT →</button>
+              <button type="button" onClick={showPrevious}>{t("← PREV", "← PREV", "← 上一张")}</button>
+              <button type="button" onClick={showRandom}>{t("RANDOM", "RANDOM", "随机")}</button>
+              <button type="button" onClick={showNext}>{t("NEXT →", "NEXT →", "下一张 →")}</button>
             </div>
           </div>
         </div>
