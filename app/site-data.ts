@@ -5,6 +5,11 @@ export const navigation = [
 ] as const;
 
 export const galleryItems = [
+  { src: "/gallery/gallery-217.webp", alt: "満月が浮かぶ廃墟で、十字の杖を手に立つ白い翼の天使" },
+  { src: "/gallery/gallery-218.webp", alt: "落書きに覆われた円形の通路で、こちらへ拳銃を構える金髪の天使" },
+  { src: "/gallery/gallery-219.webp", alt: "剣と頭蓋骨が並ぶ中、淡い桃色の衣装で槍を持つ黒髪の少女" },
+  { src: "/gallery/gallery-220.webp", alt: "落書きのある路地で、銀色の刀を振るう黒いメイド服の少女" },
+  { src: "/gallery/gallery-221.webp", alt: "赤い看板の前で、紫のマスクに手をかける黒いキャップの少女" },
   { src: "/gallery/gallery-213.webp", alt: "白い衣装と紫のリボンを身につけ、白い影に囲まれた天使" },
   { src: "/gallery/gallery-214.webp", alt: "青い光の中、白ウサギとトランプに囲まれた少女" },
   { src: "/gallery/gallery-215.webp", alt: "花と蝶が舞う中、斜めに浮かぶ紫髪の少女" },
